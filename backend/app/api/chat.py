@@ -126,6 +126,8 @@ def chat(req: ChatRequest):
 
     if ambiguity_prompt:
         summary_resp = ambiguity_prompt
+    elif threat_analysis and threat_analysis.threat_detected:
+        summary_resp = f"Analysis complete for intent '{validated_input.intent.value}': {threat_analysis.explanation}"
     elif len(results) > 0:
         summary_resp = f"Found {len(results)} matching event(s) for intent '{validated_input.intent.value}'."
     else:
